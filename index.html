@@ -264,6 +264,39 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
 .opp .av,.vs .av,#oppSay .av{background:var(--oc,#2c5a40);font-size:22px}
 .opp .nick{display:block;font:700 11px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--oc,var(--gold));margin:2px 0 3px}
 #ldBtn .av{background:var(--oc);font-size:22px}
+#tourMap,#perkPick,#ldDone{background:rgba(6,16,11,.93)}
+.perk-card{background:linear-gradient(135deg,#3a3214,#14261b)}
+.tm{gap:12px}
+.tm-nodes{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.tm-link{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin-bottom:30px}
+.tm-node{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;text-align:center}
+.tm-node .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.tm-node b{font:700 11px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tm-node small{font:600 9px/1.1 var(--cond);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.tm-node.beat .av{background:#1f6b3a;box-shadow:0 0 0 2px #4ade80;filter:saturate(.6)}
+.tm-node.beat b::after{content:' ✓';color:#4ade80}
+.tm-node.now .av{background:var(--oc);box-shadow:0 0 0 3px #fff,0 0 18px var(--oc);animation:tmPulse 1.2s ease-in-out infinite}
+.tm-node.next{opacity:.55}
+@keyframes tmPulse{50%{transform:scale(1.12)}}
+.tm-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--oc)}
+.tm-round{font:800 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--oc)}
+.tm-who{display:flex;align-items:center;gap:14px;text-align:left}
+.tm .av.big{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:var(--oc);box-shadow:0 0 0 3px #fff,0 0 24px var(--oc);flex:none;animation:vsPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.tm .vs-name{text-align:left;font-size:34px}
+.tm .vs-quote{margin:0}
+.tm-facts{margin:0;font:700 13px/1.3 var(--cond);letter-spacing:.06em;color:var(--muted)}
+.tm-perks{display:flex;flex-wrap:wrap;gap:6px}
+.perk-chip{padding:6px 9px;border-radius:999px;background:rgba(255,207,63,.14);border:1px solid rgba(255,207,63,.4);font:700 12px/1 var(--cond);letter-spacing:.06em}
+.tm-none{font:500 13px/1.3 var(--body);color:var(--muted)}
+.pp-cards{display:flex;flex-direction:column;gap:10px}
+.perk-card{all:unset;cursor:pointer;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(135deg,#3a3214,#14261b);border:1.5px solid rgba(255,207,63,.55);animation:ppIn .45s cubic-bezier(.2,1.5,.4,1) both;transition:transform .12s}
+.perk-card:active{transform:scale(.97)}
+.perk-card:focus-visible{outline:2px solid var(--gold)}
+.perk-card .pc-icon{grid-row:1/3;font-size:34px;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(0,0,0,.25)}
+.perk-card b{font:400 20px/1.05 var(--display)}
+.perk-card b em{font:800 11px/1 var(--cond);font-style:normal;letter-spacing:.14em;color:var(--gold);vertical-align:middle}
+.perk-card small{font:500 13px/1.35 var(--body);color:#d5e6d9}
+@keyframes ppIn{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .ld-rows{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font:700 14px/1.2 var(--cond);letter-spacing:.06em}
 .ld-rows .who{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
 .ld-rows .balls{display:flex;flex-wrap:wrap;gap:5px}
@@ -411,7 +444,7 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
     <button class="tee-card mode daily" id="dailyBtn"><span class="av">D</span><span class="tc-main"><b id="dailyTitle">Daily challenge</b><small id="dailySub">One hole, same for everyone today</small></span></button>
     <button class="tee-card mode" id="soloBtn"><span class="av">S</span><span class="tc-main"><b>Stroke play</b><small>Play 9 holes (or a quick 3) for your handicap, or Arcade with power-ups</small></span></button>
     <button class="tee-card mode match" id="matchBtn"><span class="av">M</span><span class="tc-main"><b>Match play</b><small>Six rivals from Tank to the club pro · power-ups on</small></span></button>
-    <button class="tee-card mode ld-card" id="ldBtn" style="--oc:#e0533b"><span class="av">💪</span><span class="tc-main"><b>Long Drive vs Tank</b><small id="ldInfo">Tank sets the mark with 3 balls. You get 6 to beat it. Stay in the grid.</small></span></button>
+    <button class="tee-card mode ld-card" id="ldBtn" style="--oc:#7c3aed"><span class="av">🏆</span><span class="tc-main"><b>Long Drive Tour</b><small id="ldInfo">Five long drive bosses in a row. Win to pick perks. Lose once and the run is over.</small></span></button>
     <button class="ghost" id="practiceBtn">Putting practice</button>
     <button class="ghost" id="howBtn">How to play (60-second warm-up)</button>
     <button class="ghost" id="labBtn">Sound lab: pick the best sounds</button>
@@ -547,6 +580,31 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
     <div class="row"><span class="lbl">Tees</span><div class="seg" id="msTee"><button data-tee="blue">Blue</button><button data-tee="black">Black</button></div></div>
     <div id="oppList"></div>
     <button class="ghost" id="msBack">Back</button>
+  </div>
+</div>
+
+<div class="overlay" id="tourMap" hidden>
+  <div class="card tm">
+    <span class="eyebrow">Long Drive Tour</span>
+    <div class="tm-nodes" id="tmNodes"></div>
+    <div class="tm-card" id="tmCard">
+      <span class="tm-round" id="tmRound"></span>
+      <div class="tm-who"><span class="av big" id="tmFace"></span><div><h2 class="vs-name" id="tmName"></h2><span class="vs-nick" id="tmNick"></span></div></div>
+      <p class="vs-quote" id="tmQuote"></p>
+      <p class="tm-facts" id="tmFacts"></p>
+    </div>
+    <div class="tm-perks" id="tmPerks"></div>
+    <button class="primary" id="tmGo">Tee it up</button>
+    <button class="ghost" id="tmQuit">Quit run</button>
+  </div>
+</div>
+
+<div class="overlay" id="perkPick" hidden>
+  <div class="card pp">
+    <span class="eyebrow">Long Drive Tour · pick a perk</span>
+    <h2 class="dd-name" id="ppTitle"></h2>
+    <p class="ms-note" id="ppSub"></p>
+    <div class="pp-cards" id="ppCards"></div>
   </div>
 </div>
 
@@ -1054,7 +1112,7 @@ const popsOn = (n, i) => { const L = HOLES.length; return Math.floor(n / L) + (H
 const shapeReward = sh => REWARDS.find(r => r.id === (sh === 'stinger' ? 'stinger' : 'shape'));
 /* meter runs to 125%; the nuke band sits beyond 100% and widens with the target upgrade */
 const VMAX = 1.15, HANG = 0.08;
-const nukeBand = () => [1.0, 1.0 + [0.06, 0.09, 0.13][has('target2') + has('target3')]];
+const nukeBand = () => [1.0, 1.0 + [0.06, 0.09, 0.13][has('target2') + has('target3')] * (1 + 0.5 * perkN('band'))];
 const tempo = () => [1, 0.84, 0.7][has('tempo2') + has('tempo3')] * (G.tutorial ? 0.8 : 1);
 const inBand = p => { const [a, z] = nukeBand(); return p >= a && p <= z; };
 function save() { try { localStorage.setItem('pure-strike-v1', JSON.stringify(store)); } catch (e) {} }
@@ -1440,7 +1498,7 @@ function burst(x, y, n, col, spd, up, size, life) {
 function buildShot(p, err, o) {
   const c = club(), lie = surface(b.x, b.y);
   let carry = c.carry * Math.min(p, 1) * lieFactor(lie, c);
-  if (o.nuke) carry = c.carry * (1 + clamp((p - 1) / 0.2, 0, 1) * 0.62);
+  if (o.nuke) carry = c.carry * (1 + clamp((p - 1) / 0.2, 0, 1) * 0.62) * (1 + 0.04 * perkN('stick'));
   if (o.perfect) carry *= 1.03;
   if (o.fire) carry *= 1.05;
   let apex = c.apex * clamp(0.35 + 0.65 * Math.min(p, 1), 0.35, 1), off = 0, curve = 0, rollMul = 1, windMul = 1;
@@ -1449,7 +1507,7 @@ function buildShot(p, err, o) {
   if (G.shape === 'draw') { off = 5 * sc; curve = -19 * sc; rollMul = 1.15; }
   if (G.shape === 'fade') { off = -5 * sc; curve = 19 * sc; rollMul = 0.85; }
   const base = G.aimA - Math.atan2(off + curve, carry);
-  const em = c.err * (o.nuke ? 1.9 : 1) * (lie === 'rough' ? 1.3 : lie === 'sand' ? 1.2 : 1);
+  const em = c.err * (o.nuke ? 1.9 * Math.pow(0.65, perkN('steady')) : 1) * (lie === 'rough' ? 1.3 : lie === 'sand' ? 1.2 : 1);
   off += err * em * 7 * sc; curve += err * em * 26 * sc;
   /* a mishit stinger balloons */
   if (G.shape === 'stinger') apex *= 1 + Math.abs(err) * 1.2;
@@ -1460,6 +1518,7 @@ function buildShot(p, err, o) {
     curve += cross * 1.1 * (carry / 250) * windMul;
   }
   if (o.nuke) { apex *= 1.45; rollMul *= 1.25; }
+  rollMul *= 1 + 0.25 * perkN('roll');
   return { sx: b.x, sy: b.y, dx, dy, rx, ry, carry, off, curve, apex, T: 1.15 + carry / 190, t: 0, nuke: !!o.nuke, fire: !!o.fire, perfect: !!o.perfect, stinger: G.shape === 'stinger', rise: G.shape === 'stinger' && !!o.perfect, tank: !!o.nuke, rollV: c.roll * rollMul, wood: !!c.wood };
 }
 /* the height curve: a normal shot is a symmetric arc; a pure stinger launches flat, climbs gently on its spin and
@@ -1628,32 +1687,102 @@ function startHole(i) {
   if (G.puQueue && G.puQueue.length) later(1.8, flushPU);
   renderPU();
 }
-/* ---------- rival challenges: Long Drive vs Tank ----------
-   a long, dead-straight grid 50 yards wide. Tank sets the mark with 3 balls, you get 6 to beat it; only balls that
-   finish in the grid count, measured straight down the line from the tee. The nuke is always on: it's a long drive. */
-const GRID_W = 25, LD_THEIRS = 3, LD_MINE = 6;
+/* ---------- the Long Drive Tour: a roguelite run of long drive contests ----------
+   The Grid is a long, dead-straight fairway. Each stage a rival sets the mark with 3 balls; you get your balls to beat it,
+   and only balls that finish in the grid count, measured straight down the line. Pass the mark and it's a walk-off win.
+   Win and you pick 1 of 3 perks that stack for the rest of the run; lose once and the run is over. The nuke is always on. */
+const LD_THEIRS = 3, LD_BASE = 6;
+const TOUR = [
+  { opp: 'benny', round: 'Qualifier', mark: 282, sd: 10, gw: 32 },
+  { opp: 'kenzie', round: 'Round of 16', mark: 436, sd: 13, gw: 28 },
+  { opp: 'dusty', round: 'Quarterfinal', mark: 468, sd: 14, gw: 25 },
+  { opp: 'moose', round: 'Semifinal', mark: 492, sd: 12, gw: 23 },
+  { opp: 'atlas', round: 'The Final', mark: 520, sd: 11, gw: 20 }
+];
+/* two giants who only play long drive */
+const LD_BOSSES = [
+  { id: 'moose', name: 'Moose', face: '🪓', nick: 'The Avalanche', color: '#a16207', voice: { pitch: 0.5, rate: 0.85 },
+    lines: { ldIntro: ['Moose chop trees. Moose chop golf balls.', 'You are small. That is okay. Moose is big for both of us.'],
+      ldBomb: ['TIMBERRRR!', 'Moose hit it to next town.'], oppFlub: ['Moose... too strong.', 'Tree was in way.'],
+      ldMark: ['Your turn, little friend.', 'Moose will wait.'], ldLead: ['Moose is... impressed.', 'Moose did not know people could do that.'],
+      youTrouble: ['Into the forest. Moose knows forest.'], ldWin: ['Moose wins. Moose is happy.', 'Come chop wood with Moose. Get strong.'],
+      ldLose: ['Moose bows to you.', 'You are big inside.'] } },
+  { id: 'atlas', name: 'Atlas', face: '🗿', nick: 'The Final Boss', color: '#7c3aed', voice: { pitch: 0.4, rate: 0.8 },
+    lines: { ldIntro: ['I have never lost.', 'Everyone on this tour got here to lose to me.', 'Five hundred yards is my warm-up.'],
+      ldBomb: ['Measure it from orbit.', 'That is what the top of the mountain looks like.'], oppFlub: ['...Interesting.', 'The grid moved.'],
+      ldMark: ['Beat it. You cannot.', 'This is where runs go to die.'], ldLead: ['Impossible.', 'Who ARE you?'],
+      youTrouble: ['That is why nobody beats me.', 'Gravity wins.'], ldWin: ['As expected. Run it back.', 'The mountain remains.'],
+      ldLose: ['A new champion. I will remember this.', '...Well struck. Well struck.'] } }
+];
+const ldOpp = id => OPPONENTS.find(o => o.id === id) || LD_BOSSES.find(o => o.id === id);
+/* lines for the rivals who are new to long drive */
+Object.assign(OPPONENTS.find(o => o.id === 'benny').lines, {
+  ldIntro: ['I got a new driver for my birthday!', 'Long drive is my favorite! After chipping.'], ldBomb: ['Woooo! Look at it GO!'],
+  ldMark: ['Your turn! Try not to whiff.', 'Bet you can\'t beat that!'], ldLead: ['No fair! You\'re a grown-up!', 'Whoa. Okay. That was big.'],
+  ldWin: ['I beat a grown-up at LONG DRIVE!', 'Practice more. Like me.'], ldLose: ['That\'s okay, I\'m only eleven.', 'Good luck with Kenzie! She\'s scary.'] });
+Object.assign(OPPONENTS.find(o => o.id === 'kenzie').lines, {
+  ldIntro: ['Finally. A contest I care about.', 'Long drive is MY event.'], ldBomb: ['Sky ball. Go get it.', 'That\'s past you. Way past.'],
+  ldMark: ['Let\'s see what you got.', 'Swing smooth. Then swing harder.'], ldLead: ['Okay! Big swing!', 'Hey, that\'s my move.'],
+  ldWin: ['Hit the gym. Then come back.', 'Not today.'], ldLose: ['Fine. Go get Tank. He\'s angrier than me.', 'Respect. Real respect.'] });
+Object.assign(OPPONENTS.find(o => o.id === 'dusty').lines, { ldLose: ['I want a re-measure!', 'Fine. Go get Moose. He eats guys like you.'] });
+
+/* perks: pick 1 of 3 after each win; most stack */
+const PERKS = {
+  stick: { name: 'Big Stick', what: 'Nukes carry 4% farther', icon: '💥', max: 4 },
+  steady: { name: 'Steady Hands', what: 'Mistimed nukes curve 35% less', icon: '🎯', max: 3 },
+  pure: { name: 'Sweet Spot', what: 'The pure window is 40% wider', icon: '✨', max: 3 },
+  band: { name: 'Wide Band', what: 'The NUKE band is 50% wider', icon: '📏', max: 2 },
+  sleeve: { name: 'Extra Sleeve', what: '2 more balls every round', icon: '🎒', max: 3 },
+  lucky: { name: 'Lucky Kick', what: 'Once a round, a ball just outside the grid kicks back in', icon: '🍀', max: 2 },
+  hot: { name: 'Hot Start', what: 'Start every round locked in (5% farther, bigger sweet spot)', icon: '🔥', max: 1 },
+  tail: { name: 'Tailwind', what: 'An 8 mph wind at your back every round', icon: '🌬️', max: 1 },
+  roll: { name: 'Firm Fairways', what: 'Drives roll 25% farther', icon: '🛞', max: 3 }
+};
+const perkN = id => (G.ld && G.tour && G.tour.perks[id]) || 0;
+/* ball trails, unlocked by your longest drive in the grid ever; the best one you have is used on every swing */
+const TRAILS = [
+  { id: 'gold', at: 400, name: 'Gold' }, { id: 'fire', at: 450, name: 'Inferno' },
+  { id: 'bolt', at: 500, name: 'Lightning' }, { id: 'rainbow', at: 550, name: 'Rainbow' }
+];
+store.tour = store.tour || { best: 0, runs: 0, champs: 0, longest: 0 };
+const trailNow = () => { let t = null; for (const x of TRAILS) if (store.tour.longest >= x.at) t = x; return t; };
+function trailCol(a, nk, pu) {
+  const t = trailNow();
+  if (t && (nk || pu || G.ld)) {
+    if (t.id === 'gold') return `rgba(255,${200 + a * 40},70,${a * 0.9})`;
+    if (t.id === 'fire') return `rgba(255,${70 + a * 140},20,${a * 0.95})`;
+    if (t.id === 'bolt') return `rgba(${140 + a * 115},${200 + a * 55},255,${a * 0.95})`;
+    if (t.id === 'rainbow') return `hsla(${(a * 300 + performance.now() / 6) % 360},95%,62%,${a * 0.95})`;
+  }
+  return nk ? `rgba(255,${120 + a * 100},40,${a * 0.85})` : pu ? `rgba(255,214,90,${a * 0.75})` : `rgba(255,255,255,${a * 0.55})`;
+}
+
 const GRID_HOLE = {
-  name: 'The Grid', par: 4, rank: 1, fw: [150, 600], grid: true,
-  cx: () => 0, hw: () => GRID_W,
-  green: { x: 0, y: 660, rx: 14, ry: 11 }, pin: { x: 0, y: 662 },
+  name: 'The Grid', par: 4, rank: 1, fw: [150, 640], grid: true,
+  cx: () => 0, hw: () => 25,
+  green: { x: 0, y: 700, rx: 14, ry: 11 }, pin: { x: 0, y: 702 },
   tees: { black: { x: 0, y: 0 }, blue: { x: 0, y: 0 } },
   water: [], bunkers: [], slope: () => 0, clumps: []
 };
 store.ld = store.ld || {};
 const ldRec = id => store.ld[id] || (store.ld[id] = { w: 0, l: 0, best: 0 });
-const inGrid = (x, y) => Math.abs(x) <= GRID_W && y >= GRID_HOLE.fw[0] && y <= GRID_HOLE.fw[1];
+const gridW = () => (G.ld ? G.ld.gw : 25);
+const inGrid = (x, y) => Math.abs(x) <= gridW() && y >= GRID_HOLE.fw[0] && y <= GRID_HOLE.fw[1];
+const ldMine = () => LD_BASE + 2 * perkN('sleeve');
 function drawGrid(px) {
-  ctx.save(); ctx.font = `700 ${13 * px}px "Barlow Condensed", "Arial Narrow", sans-serif`; ctx.textBaseline = 'middle';
-  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = Math.max(0.5, 2 * px);
-  ctx.beginPath(); ctx.moveTo(-GRID_W, 150); ctx.lineTo(-GRID_W, 600); ctx.moveTo(GRID_W, 150); ctx.lineTo(GRID_W, 600); ctx.stroke();
-  for (let y = 200; y <= 550; y += 25) {
+  const W = gridW();
+  ctx.save();
+  /* the grid's own turf: a touch brighter than the fairway around it */
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(-W, 150, 2 * W, 490);
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = Math.max(0.5, 2.2 * px);
+  ctx.beginPath(); ctx.moveTo(-W, 150); ctx.lineTo(-W, 640); ctx.moveTo(W, 150); ctx.lineTo(W, 640); ctx.stroke();
+  for (let y = 200; y <= 600; y += 25) {
     ctx.strokeStyle = `rgba(255,255,255,${y % 50 ? 0.28 : 0.5})`; ctx.lineWidth = Math.max(0.4, (y % 50 ? 1 : 1.6) * px);
-    ctx.beginPath(); ctx.moveTo(-GRID_W, y); ctx.lineTo(GRID_W, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-W, y); ctx.lineTo(W, y); ctx.stroke();
   }
   const L = G.ld;
   if (L) {
-    const mark = (y, col, label) => { ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, 3 * px); ctx.setLineDash([6 * px, 4 * px]); ctx.beginPath(); ctx.moveTo(-GRID_W - 6, y); ctx.lineTo(GRID_W + 6, y); ctx.stroke(); ctx.setLineDash([]);
-    };
+    const mark = (y, col) => { ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.8, 3 * px); ctx.setLineDash([6 * px, 4 * px]); ctx.beginPath(); ctx.moveTo(-W - 6, y); ctx.lineTo(W + 6, y); ctx.stroke(); ctx.setLineDash([]); };
     const tb = ldBest(L.their), mb = ldBest(L.my);
     if (tb) mark(tb, L.opp.color);
     if (mb) mark(mb, '#ffcf3f');
@@ -1662,50 +1791,73 @@ function drawGrid(px) {
 }
 /* the yard numbers and the marks' labels, drawn upright in screen space */
 function drawGridLabels() {
+  const W = gridW();
   const lab = (x, y, t, col, align, dy = 0) => { let [sx, sy] = w2s(x, y); sy += dy; if (sy < -20 || sy > H + 20) return;
     ctx.textAlign = align; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeText(t, sx, sy); ctx.fillStyle = col; ctx.fillText(t, sx, sy); };
   ctx.font = '700 13px "Barlow Condensed", "Arial Narrow", sans-serif'; ctx.textBaseline = 'middle';
-  for (let y = 200; y <= 550; y += 50) lab(-GRID_W - 4, y, String(y), 'rgba(255,255,255,.92)', 'right');
+  for (let y = 200; y <= 600; y += 50) lab(-W - 4, y, String(y), 'rgba(255,255,255,.92)', 'right');
   const L = G.ld; if (!L) return;
   ctx.font = '800 12px "Barlow Condensed", "Arial Narrow", sans-serif';
   const tb = ldBest(L.their), mb = ldBest(L.my);
-  const near = tb && mb && Math.abs(w2s(GRID_W, tb)[1] - w2s(GRID_W, mb)[1]) < 14, up = mb > tb ? -1 : 1;
-  if (tb) lab(GRID_W + 8, tb, `${oppName(L.opp).toUpperCase()} ${Math.round(tb)}`, L.opp.color, 'left', near ? -7 * up : 0);
-  if (mb) lab(GRID_W + 8, mb, `YOU ${Math.round(mb)}`, '#ffcf3f', 'left', near ? 7 * up : 0);
+  const near = tb && mb && Math.abs(w2s(W, tb)[1] - w2s(W, mb)[1]) < 14, up = mb > tb ? -1 : 1;
+  if (tb) lab(W + 8, tb, `${oppName(L.opp).toUpperCase()} ${Math.round(tb)}`, L.opp.color, 'left', near ? -7 * up : 0);
+  if (mb) lab(W + 8, mb, `YOU ${Math.round(mb)}`, '#ffcf3f', 'left', near ? 7 * up : 0);
 }
 const ldBest = arr => arr.filter(x => x.in).reduce((m, x) => Math.max(m, x.d), 0);
-function startLongDrive(oi = 0) {
+
+/* ---- the run ---- */
+function tourStart() {
+  audio(); primeVoice();
+  G.tour = { stage: 0, perks: {}, picks: [], bests: [] };
+  store.tour.runs++; save();
+  showTourMap();
+}
+function showTourMap() {
+  const T = G.tour, st = TOUR[T.stage], o = ldOpp(st.opp);
+  hideOverlays(); G.mode = 'menu'; syncUI();
+  $('#tmNodes').innerHTML = TOUR.map((s, i) => { const p = ldOpp(s.opp), cls = i < T.stage ? 'beat' : i === T.stage ? 'now' : 'next';
+    return `<div class="tm-node ${cls}" style="--oc:${p.color}"><span class="av">${i <= T.stage || store.tour.best >= i ? p.face : '?'}</span><b>${i <= T.stage || store.tour.best >= i ? oppName(p) : '???'}</b><small>${s.round}</small></div>`; }).join('<i class="tm-link"></i>');
+  $('#tmCard').style.setProperty('--oc', o.color);
+  $('#tmFace').textContent = o.face; $('#tmName').textContent = o.name; $('#tmNick').textContent = o.nick;
+  $('#tmRound').textContent = `${st.round} · stage ${T.stage + 1} of ${TOUR.length}`;
+  $('#tmFacts').textContent = `Hits about ${st.mark} · grid ${st.gw * 2} yds wide · you get ${ldMine()} balls`;
+  $('#tmQuote').textContent = '“' + o.lines.ldIntro[Math.floor(Math.random() * o.lines.ldIntro.length)] + '”';
+  const ids = Object.keys(T.perks);
+  $('#tmPerks').innerHTML = ids.length ? ids.map(id => `<span class="perk-chip">${PERKS[id].icon} ${PERKS[id].name}${T.perks[id] > 1 ? ' ×' + T.perks[id] : ''}</span>`).join('') : '<span class="tm-none">No perks yet. Win a round to pick one.</span>';
+  $('#tmGo').textContent = `Tee it up vs ${oppName(o)}`;
+  $('#tourMap').hidden = false;
+  speakAs(o, $('#tmQuote').textContent.slice(1, -1), 350);
+}
+function startLongDrive() {
   audio(); primeVoice(); hideOverlays();
-  const o = OPPONENTS[oi];
+  const st = TOUR[G.tour.stage], o = ldOpp(st.opp);
   HOLES = [GRID_HOLE]; loadHole(0);
-  G.round = null; G.match = null; G.practice = false; G.tutorial = null; G.tee = 'black'; G.shape = 'straight'; G.streak = 0; G.longest = 0;
+  G.round = null; G.match = null; G.practice = false; G.tutorial = null; G.tee = 'black'; G.shape = 'straight'; G.longest = 0;
+  G.streak = perkN('hot') && G.tour ? FIRE_AT : 0;
   G.pu = []; G.puQueue = []; G.grid = []; G.timers = []; G.trail = []; parts = []; rings = []; scorches = []; G.snap = null; G.windSaved = null;
-  /* a light breeze, mostly across: enough to matter at the edges of the grid */
-  const mph = 1 + Math.random() * 6, a = (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.2);
-  G.wind = { x: Math.sin(a) * mph, y: Math.cos(a) * mph, mph };
-  G.ld = { oi, opp: o, their: [], my: [] };
+  G.ld = { opp: o, st, gw: st.gw, their: [], my: [], kicks: perkN('lucky') || 0, over: false };
+  if (perkN('tail')) G.wind = { x: 0, y: 8, mph: 8 };
+  else { const mph = 1 + Math.random() * 6, a = (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.2); G.wind = { x: Math.sin(a) * mph, y: Math.cos(a) * mph, mph }; }
   G.opp = { ball: { x: 0, y: 0, z: 0 }, trail: [], holed: false, moving: false, t: 0, k: 0, shots: [] };
   G.strokes = 0; G.putts = 0; G.nukeArmed = false; G.ballHidden = true; G.holedOut = false;
   b.x = 0; b.y = 0; b.z = 0; b.vx = b.vy = 0; b.inCup = false; b.lipped = false;
   G.mode = 'rest'; camT.x = 0; camT.y = 200; camT.s = 1.5; camT.r = 0; cam.x = camT.x; cam.y = camT.y; cam.s = camT.s; cam.r = 0;
-  $('#result').hidden = true; $('#menu').hidden = true;
   syncUI();
-  pop('LONG DRIVE', 'nuke', `${oppName(o)} sets the mark with ${LD_THEIRS} balls · you get ${LD_MINE} · stay in the grid`);
+  pop(st.round.toUpperCase(), 'nuke', `${oppName(o)} sets the mark with ${LD_THEIRS} balls · you get ${ldMine()} · grid ${st.gw * 2} yds wide`);
   later(1.0, () => say(o, 'ldIntro', true));
   later(2.6, ldOppNext);
 }
-/* Tank in a long drive swings out of his shoes: around 470, and about one in five leaves the grid.
-   An ordinary nuke goes about 485, a pure one about 500, and it has to stay in the grid */
+/* a rival's drive: around their mark, and about one in five leaves the grid */
 function ldOppShot() {
-  const total = 468 + gauss() * 15, lat = gauss() * 19, roll = 40 + Math.random() * 10;
+  const st = G.ld.st, total = st.mark + gauss() * st.sd, lat = gauss() * st.gw * 0.76, roll = total * 0.09 + Math.random() * 8;
   const land = { x: lat * 0.9, y: total - roll }, to = { x: lat, y: total };
-  return { from: { x: 0, y: 0 }, land, to, apex: 44, T: 0.75 + land.y / 340, roll };
+  return { from: { x: 0, y: 0 }, land, to, apex: clamp(total * 0.09, 22, 48), T: 0.75 + land.y / 340, roll };
 }
 function ldOppNext() {
   const L = G.ld; if (!L) return;
   if (L.their.length >= LD_THEIRS) {
     const tb = ldBest(L.their);
-    pop(tb ? `${oppName(L.opp).toUpperCase()}'S MARK: ${Math.round(tb)}` : 'NO MARK', 'yds', tb ? `you have ${LD_MINE} balls to beat it` : 'all three out of the grid: anything in the grid wins');
+    pop(tb ? `${oppName(L.opp).toUpperCase()}'S MARK: ${Math.round(tb)}` : 'NO MARK', 'yds', tb ? `beat it with any of your ${ldMine()} balls` : 'all three out of the grid: anything in the grid wins');
     later(0.8, () => say(L.opp, 'ldMark', true));
     later(2.4, ldMyTurn); return;
   }
@@ -1730,61 +1882,130 @@ function ldStep(dt) {
     O.moving = false; O.ball = { ...sh.to, z: 0 };
     const L = G.ld, d = sh.to.y, ok = inGrid(sh.to.x, sh.to.y);
     L.their.push({ d, in: ok });
-    if (ok) { countPop(Math.round(d), `${oppName(L.opp)} · ball ${L.their.length} of ${LD_THEIRS}`); if (d >= 470) say(L.opp, 'ldBomb'); }
+    if (ok) { countPop(Math.round(d), `${oppName(L.opp)} · ball ${L.their.length} of ${LD_THEIRS}`); if (d >= L.st.mark) say(L.opp, 'ldBomb'); }
     else { pop('OUT OF THE GRID', 'miss', `${oppName(L.opp)} · ${Math.round(d)} yds doesn't count`); say(L.opp, 'oppFlub'); }
     G.mode = 'rest'; syncUI();
     later(2.0, ldOppNext);
   }
 }
 function ldMyTurn() {
-  const L = G.ld; if (!L) return;
+  const L = G.ld; if (!L || L.over) return;
   b.x = 0; b.y = 0; b.z = 0; b.vx = b.vy = 0; G.ballHidden = false; G.F = null; G.trail = []; G.strokes = L.my.length;
   enterAim();
-  if (L.my.length === 0) pop(`BALL 1 OF ${LD_MINE}`, 'yds', 'arm the nuke: let go in the NUKE band');
-  else pop(`BALL ${L.my.length + 1} OF ${LD_MINE}`, 'small', L.my.length === LD_MINE - 1 ? 'last ball' : '');
+  const n = L.my.length + 1, N = ldMine(), tb = ldBest(L.their);
+  if (n === 1) pop(`BALL 1 OF ${N}`, 'yds', 'arm the nuke: let go in the NUKE band');
+  else if (n === N) { pop('LAST BALL', 'nuke', tb ? `need ${Math.floor(tb) + 1} in the grid` : 'anything in the grid wins'); sfx('crowd', 0.35); }
+  else pop(`BALL ${n} OF ${N}`, 'small', tb ? `need ${Math.floor(tb) + 1}` : '');
 }
 function ldBallDone(ok, why = '') {
   const L = G.ld; if (!L) return;
-  const d = Math.max(0, b.y), inside = ok && inGrid(b.x, b.y), was = ldBest(L.my), tb = ldBest(L.their);
+  let d = Math.max(0, b.y), inside = ok && inGrid(b.x, b.y), kicked = false;
+  const W = gridW(), off = Math.abs(b.x) - W, tb = ldBest(L.their), was = ldBest(L.my);
+  /* Lucky Kick: once a round, a ball that finishes just outside the grid hops back in */
+  if (!inside && ok && L.kicks > 0 && off > 0 && off <= 8 && b.y >= GRID_HOLE.fw[0]) { L.kicks--; inside = kicked = true; b.x = Math.sign(b.x) * (W - 1.5); burst(b.x, b.y, 12, ['#4ade80', '#ffffff'], 4, 6, 2, 0.6); }
   L.my.push({ d, in: inside, why });
   G.mode = 'rest'; G.shotFromTee = false;
+  if (inside && d > store.tour.longest) {
+    const before = trailNow(); store.tour.longest = d; save(); const now = trailNow();
+    if (now && now !== before) later(2.0, () => { pop(`${now.name.toUpperCase()} TRAIL UNLOCKED`, 'heat', `longest drive ever: ${Math.round(d)} · it's on every swing now`); sfx('fanfare'); confetti(40); });
+  }
+  const walkOff = inside && d > tb;
+  if (walkOff) {
+    countPop(Math.round(d), kicked ? 'LUCKY KICK! and that wins it!' : 'WALK-OFF!', 'nuke');
+    later(0.5, () => { sfx('crowd', 1); sfx('applause', 1); confetti(90); flash('#ffcf3f', 0.35, 260); shake(6); });
+    later(1.1, () => say(L.opp, 'ldLead', true));
+    L.over = true; syncUI();
+    later(2.8, ldFinish); return;
+  }
   if (inside) {
-    const lead = d > tb && was <= tb;
-    countPop(Math.round(d), lead ? 'you take the lead!' : d > was ? 'your best yet' : 'in the grid', d >= 380 ? 'nuke' : 'yds');
-    if (d > ldRec(L.opp.id).best) { ldRec(L.opp.id).best = d; save(); }
-    if (lead) { later(0.6, () => { sfx('crowd', 1); confetti(60); flash('#ffcf3f', 0.3, 260); }); later(1.2, () => say(L.opp, 'ldLead', true)); }
-  } else { pop(why || 'OUT OF THE GRID', 'miss', `${Math.round(d)} yds doesn't count`); later(1.0, () => say(L.opp, 'youTrouble')); }
+    const short = tb - d;
+    if (short < 10) { countPop(Math.round(d), `${Math.max(1, Math.round(short))} YDS SHORT!`, 'yds'); later(0.4, () => sfx('groan', 0.8)); }
+    else countPop(Math.round(d), kicked ? 'LUCKY KICK! back in the grid' : d > was ? 'your best yet' : 'in the grid', d >= 380 ? 'nuke' : 'yds');
+  } else if (ok && off > 0 && off < 5) { pop('JUST OUTSIDE!', 'miss', `${Math.round(d)} yds · ${Math.max(1, Math.round(off * 3))} ft off the line`); later(0.4, () => sfx('groan', 0.8)); }
+  else { pop(why || 'OUT OF THE GRID', 'miss', `${Math.round(d)} yds doesn't count`); later(1.0, () => say(L.opp, 'youTrouble')); }
   syncUI();
-  /* already beaten him with balls to spare? keep swinging for a personal best; it's still 6 balls */
-  later(2.4, () => L.my.length >= LD_MINE ? ldFinish() : ldMyTurn());
+  later(2.4, () => L.my.length >= ldMine() ? ldFinish() : ldMyTurn());
 }
 function ldBar() {
-  const L = G.ld, tb = ldBest(L.their), mb = ldBest(L.my), mine = L.my.length;
-  $('#mbStatus').textContent = `LONG DRIVE VS ${oppName(L.opp).toUpperCase()}`;
+  const L = G.ld, tb = ldBest(L.their), mb = ldBest(L.my), mine = L.my.length, N = ldMine();
+  $('#mbStatus').textContent = `${L.st.round.toUpperCase()} VS ${oppName(L.opp).toUpperCase()}`;
   $('#mbTarget').textContent = L.their.length < LD_THEIRS || G.mode === 'opp'
     ? `${oppName(L.opp)}: ball ${Math.min(L.their.length + (G.mode === 'opp' ? 1 : 0), LD_THEIRS)} of ${LD_THEIRS}${tb ? ` · best ${Math.round(tb)}` : ''}`
-    : `Mark ${tb ? Math.round(tb) : '—'} · you: ${mb ? Math.round(mb) : '—'} · ball ${Math.min(mine + (G.mode === 'rest' ? 0 : 1), LD_MINE)} of ${LD_MINE}`;
+    : `Mark ${tb ? Math.round(tb) : '—'} · you: ${mb ? Math.round(mb) : '—'} · ball ${Math.min(mine + (G.mode === 'rest' ? 0 : 1), N)} of ${N}`;
 }
 function ldFinish() {
-  const L = G.ld; if (!L) return;
-  const tb = ldBest(L.their), mb = ldBest(L.my), win = mb > tb, r = ldRec(L.opp.id);
-  r[win ? 'w' : 'l']++; save();
+  const L = G.ld, T = G.tour; if (!L || !T) return;
+  const tb = ldBest(L.their), mb = ldBest(L.my), win = mb > tb, r = ldRec(L.opp.id), last = T.stage === TOUR.length - 1;
+  r[win ? 'w' : 'l']++; if (mb > r.best) r.best = mb;
+  T.bests.push(mb);
   G.mode = 'done'; syncUI();
-  if (win) { sfx('champ'); sfx('crowd', 1); confetti(140); } else sfx('sad');
-  later(0.6, () => say(L.opp, win ? 'ldLose' : 'ldWin', true));
-  const row = (who, arr, n) => { const best = ldBest(arr); let marked = false;
+  if (win) {
+    store.tour.best = Math.max(store.tour.best, T.stage + 1);
+    if (last) { store.tour.champs++; save(); return tourChampion(); }
+    save();
+    later(0.4, () => say(L.opp, 'ldLose', true));
+    return later(1.6, showPerkPick);
+  }
+  save(); sfx('sad');
+  later(0.6, () => say(L.opp, 'ldWin', true));
+  const row = (who, arr) => { const best = ldBest(arr); let marked = false;
     return `<span class="who">${who}</span><span class="balls">${arr.map(x => { const isB = x.in && x.d === best && !marked; if (isB) marked = true; return `<span class="${x.in ? (isB ? 'best' : '') : 'out'}">${Math.round(x.d)}</span>`; }).join('')}</span><span class="best-n">${best ? Math.round(best) : '—'}</span>`; };
-  $('#ldEyebrow').textContent = `Long Drive vs ${L.opp.name}`;
-  $('#ldName').textContent = win ? 'You out-bombed him!' : `${oppName(L.opp)} wins`;
-  const close = mb && tb && Math.round(mb) === Math.round(tb), f1 = x => x.toFixed(1);
-  $('#ldSub').textContent = close ? `By a hair: ${f1(Math.max(mb, tb))} to ${f1(Math.min(mb, tb))}. ${win ? 'Measured twice. You win.' : 'He gets it by a foot.'}` : win ? `${Math.round(mb)} beats ${tb ? Math.round(tb) : 'nothing in the grid'}${mb - tb >= 1 ? ` by ${Math.round(mb - tb)} yards` : ''}.` : mb ? `Your best in the grid was ${Math.round(mb)}, ${Math.round(tb - mb)} short of his ${Math.round(tb)}. ${mb < 440 ? 'You need a nuke: arm it, let go in the NUKE band, then strike it pure.' : 'So close. A pure strike flies farther.'}` : 'Nothing finished in the grid. Smooth it: a ball in the grid beats a bomb in the trees.';
+  $('#ldEyebrow').textContent = `Long Drive Tour · ${L.st.round}`;
+  $('#ldName').textContent = `${oppName(L.opp)} ends your run`;
+  const close = mb && tb && tb - mb < 10;
+  $('#ldSub').textContent = !mb ? 'Nothing finished in the grid. Smooth it: a ball in the grid beats a bomb in the trees.'
+    : close ? `${Math.max(1, Math.round(tb - mb))} yards. That's it. ${Math.round(mb)} to his ${Math.round(tb)}.` : `Your best in the grid was ${Math.round(mb)}, ${Math.round(tb - mb)} short of ${Math.round(tb)}. ${mb < 440 ? 'You need the nuke: arm it, let go in the band, strike it pure.' : 'Stack perks that add distance: Big Stick, Hot Start, Firm Fairways.'}`;
   $('#ldRows').innerHTML = row(oppName(L.opp), L.their) + row('You', L.my);
-  $('#ldRec').innerHTML = `<b>Record vs ${oppName(L.opp)}: ${r.w}–${r.l}</b><br>Your longest in the grid: ${r.best ? Math.round(r.best) + ' yds' : '—'}`;
+  const t = trailNow(), nextT = TRAILS.find(x => store.tour.longest < x.at);
+  $('#ldRec').innerHTML = `<b>Reached stage ${T.stage + 1} of ${TOUR.length}</b> · best ever: ${store.tour.best >= TOUR.length ? 'champion' : `stage ${Math.max(store.tour.best + 1, T.stage + 1)}`}<br>Longest drive ever: ${store.tour.longest ? Math.round(store.tour.longest) : '—'}${t ? ` · ${t.name} trail` : ''}${nextT ? ` · ${nextT.name} trail at ${nextT.at}` : ''}`;
+  $('#ldAgain').textContent = 'Run it back';
   later(1.4, () => { $('#ldDone').hidden = false; });
 }
-function endLongDrive() { if (!G.ld) return; G.ld = null; G.opp = null; setRoundHoles(G.len); loadHole(0); }
-$('#ldBtn').onclick = () => startLongDrive(0);
-$('#ldAgain').onclick = () => startLongDrive(G.ld ? G.ld.oi : 0);
+/* three different perks you can still take, at random */
+function perkOffer() {
+  const T = G.tour, pool = Object.keys(PERKS).filter(id => (T.perks[id] || 0) < PERKS[id].max);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, 3);
+}
+function showPerkPick() {
+  const T = G.tour, L = G.ld; T.offer = perkOffer();
+  sfx('champ'); confetti(80);
+  $('#ppTitle').textContent = `You beat ${oppName(L.opp)}!`;
+  $('#ppSub').textContent = `${Math.round(ldBest(L.my))} to ${Math.round(ldBest(L.their)) || 'nothing'} · pick one perk for the rest of the run`;
+  $('#ppCards').innerHTML = T.offer.map((id, i) => { const P = PERKS[id], n = T.perks[id] || 0;
+    return `<button class="perk-card" data-perk="${id}" style="animation-delay:${i * 0.12}s"><span class="pc-icon">${P.icon}</span><b>${P.name}${n ? ` <em>Lv ${n + 1}</em>` : ''}</b><small>${P.what}</small></button>`; }).join('');
+  $('#perkPick').hidden = false;
+}
+function takePerk(id) {
+  const T = G.tour; if (!T || !T.offer || !T.offer.includes(id)) return;
+  T.perks[id] = (T.perks[id] || 0) + 1; T.picks.push(id); T.offer = null; T.stage++;
+  sfx('fanfare'); $('#perkPick').hidden = true;
+  showTourMap();
+}
+function tourChampion() {
+  const T = G.tour, L = G.ld;
+  sfx('champ'); sfx('crowd', 1); sfx('applause', 1.3); confetti(260); flash('#ffcf3f', 0.6, 500);
+  later(0.6, () => say(L.opp, 'ldLose', true));
+  later(1.4, () => call('Tour champion!'));
+  $('#ldEyebrow').textContent = 'Long Drive Tour · The Final';
+  $('#ldName').textContent = '🏆 TOUR CHAMPION';
+  $('#ldSub').textContent = `You took down Atlas, ${Math.round(ldBest(L.my))} to ${Math.round(ldBest(L.their)) || 'nothing'}. Your drives this run: ${T.bests.map(Math.round).join(' · ')}.`;
+  $('#ldRows').innerHTML = !T.picks.length ? '' : `<span class="who">Perks</span><span class="balls">${T.picks.map(id => `<span>${PERKS[id].icon} ${PERKS[id].name}</span>`).join('')}</span><span></span>`;
+  $('#ldRec').innerHTML = `<b>Tour titles: ${store.tour.champs}</b><br>Longest drive ever: ${Math.round(store.tour.longest)}${trailNow() ? ` · ${trailNow().name} trail` : ''}`;
+  $('#ldAgain').textContent = 'New run';
+  later(1.8, () => { $('#ldDone').hidden = false; });
+}
+function endLongDrive() { if (!G.ld && !G.tour) return; G.ld = null; G.tour = null; G.opp = null; setRoundHoles(G.len); loadHole(0); }
+function renderTourCard() {
+  const s = store.tour, t = trailNow();
+  $('#ldInfo').textContent = s.runs ? `Best: ${s.best >= TOUR.length ? `champion ×${s.champs}` : `stage ${s.best + 1} of ${TOUR.length}`} · longest ${Math.round(s.longest) || '—'}${t ? ` · ${t.name} trail` : ''}`
+    : 'Five long drive bosses in a row. Win to pick perks. Lose once and the run is over.';
+}
+$('#ldBtn').onclick = tourStart;
+$('#tmGo').onclick = startLongDrive;
+$('#tmQuit').onclick = () => showMenu();
+$('#ppCards').onclick = e => { const x = e.target.closest('.perk-card'); if (x) takePerk(x.dataset.perk); };
+$('#ldAgain').onclick = () => { endLongDrive(); tourStart(); };
 $('#ldMenu').onclick = () => showMenu();
 
 /* ---------- payoffs: slow motion, a camera punch, speed lines ---------- */
@@ -2254,7 +2475,7 @@ function enterPutt() {
   G.mode = 'putt'; G.putting = true; G.drag = null; G.pred = null; G.trail = []; flows = [];
   syncUI(); setupPuttCam();
 }
-function hideOverlays() { ['#menu', '#hlLab', '#dailyDone', '#result', '#matchSetup', '#vsCard', '#ldDone', '#soloSetup', '#pause', '#feedback', '#welcome', '#tutDone', '#soundLab'].forEach(q => $(q).hidden = true); G.paused = false; }
+function hideOverlays() { ['#menu', '#hlLab', '#dailyDone', '#result', '#matchSetup', '#vsCard', '#ldDone', '#tourMap', '#perkPick', '#soloSetup', '#pause', '#feedback', '#welcome', '#tutDone', '#soundLab'].forEach(q => $(q).hidden = true); G.paused = false; }
 const gauss = () => { let u = 0; for (let k = 0; k < 6; k++) u += Math.random(); return (u - 3) / 0.7071; };
 function startMatch(oi, tee, intro = true) {
   setRoundHoles(G.len);
@@ -2454,7 +2675,7 @@ const RING_START = 0.9, RING_R = 44, RING_K = 2.4;
 /* NBA Jam heat: 3 pure swings in a row and he's starting to feel it, 4 and he's locked in until a swing isn't pure */
 const HEAT_AT = 3, FIRE_AT = 4;
 const onFire = () => !G.practice && (G.streak || 0) >= FIRE_AT;
-const perfectWin = () => G.tutorial ? 0.09 : (G.tee === 'blue' || G.practice ? 0.05 : 0.035) * (onFire() ? 1.6 : 1) * (G.pu && puArmed('sweet') ? 2 : 1);
+const perfectWin = () => G.tutorial ? 0.09 : (G.tee === 'blue' || G.practice ? 0.05 : 0.035) * (onFire() ? 1.6 : 1) * (G.pu && puArmed('sweet') ? 2 : 1) * (1 + 0.4 * perkN('pure'));
 function swingDown() {
   audio();
   if (G.mode === 'opp') return skipOppShot();
@@ -2832,8 +3053,8 @@ function syncUI() {
   const d = hyp(PIN.x - b.x, PIN.y - b.y);
   if (G.ld) {
     const L = G.ld, tb = ldBest(L.their);
-    $('#holeLbl').textContent = `Long Drive vs ${oppName(L.opp)}`; $('#holeVal').textContent = 'The Grid';
-    $('#strokeLbl').textContent = 'Ball'; $('#strokeVal').textContent = L.their.length < LD_THEIRS ? '—' : `${Math.min(L.my.length + (m === 'rest' || m === 'done' ? 0 : 1), LD_MINE)}/${LD_MINE}`;
+    $('#holeLbl').textContent = `${L.st.round} vs ${oppName(L.opp)}`; $('#holeVal').textContent = 'The Grid';
+    $('#strokeLbl').textContent = 'Ball'; $('#strokeVal').textContent = L.their.length < LD_THEIRS ? '—' : `${Math.min(L.my.length + (m === 'rest' || m === 'done' ? 0 : 1), ldMine())}/${ldMine()}`;
     $('#pinLbl').textContent = 'Mark'; $('#pinVal').textContent = tb ? Math.round(tb) : '—';
   } else if (putting) { $('#pinLbl').textContent = 'To hole'; $('#pinVal').textContent = `${Math.round(d * 3)} ft`; }
   else { $('#pinLbl').textContent = 'To pin'; $('#pinVal').textContent = `${Math.round(d)}`; }
@@ -3050,8 +3271,8 @@ const canConcede = () => G.match && !G.match.decided && !G.practice && !['menu',
 $('#pauseBtn').onclick = () => {
   if (G.mode === 'menu' || G.mode === 'done') return;
   G.paused = true;
-  $('#pzEyebrow').textContent = G.ld ? `Long Drive vs ${oppName(G.ld.opp)}` : G.practice ? 'Putting practice' : `${G.match ? `Match vs ${oppName(G.match.opp)} · ` : ''}Hole ${HOLE_I + 1} of ${HOLES.length}`;
-  $('#pzNote').textContent = G.ld ? 'Quitting ends the contest without a result.' : G.practice ? 'Your putting stats are saved as you go.'
+  $('#pzEyebrow').textContent = G.ld ? `Long Drive Tour · ${G.ld.st.round}` : G.practice ? 'Putting practice' : `${G.match ? `Match vs ${oppName(G.match.opp)} · ` : ''}Hole ${HOLE_I + 1} of ${HOLES.length}`;
+  $('#pzNote').textContent = G.ld ? 'Quitting ends this run.' : G.practice ? 'Your putting stats are saved as you go.'
     : G.match ? `Conceding gives ${oppName(G.match.opp)} this hole and moves you to the next tee. Quitting ends the match without a result, and the round won't count toward your handicap.`
     : "Quitting ends this round. It won't count toward your handicap.";
   $('#pzConcede').hidden = !canConcede();
@@ -3169,7 +3390,7 @@ function showMenu() {
   syncUI(); setupAimCam();
 }
 function renderMenu() {
-  renderDailyCard();
+  renderDailyCard(); renderTourCard();
   const h = handicap(), n = store.rounds.length;
   $('#menuHcp').textContent = `Handicap ${fmtH(h)} · ${!n ? 'play a round to start lowering it' : n < 5 ? `provisional, ${n} of 5 rounds` : `${n} rounds played`}`;
   const yds = tee => ALL_HOLES.slice(0, G.len).reduce((x, H) => x + Math.round(hyp(H.pin.x - H.tees[tee].x, H.pin.y - H.tees[tee].y)), 0).toLocaleString('en-US');
@@ -3353,7 +3574,7 @@ function draw() {
   if (G.trail.length > 1) {
     const nk = G.F && (G.F.nuke || G.F.fire), pu = G.F && G.F.perfect; ctx.lineCap = 'round';
     if (nk || pu) ctx.globalCompositeOperation = 'lighter';
-    for (let i = 1; i < G.trail.length; i++) { const a = i / G.trail.length; ctx.strokeStyle = nk ? `rgba(255,${120 + a * 100},40,${a * 0.85})` : pu ? `rgba(255,214,90,${a * 0.75})` : `rgba(255,255,255,${a * 0.55})`; ctx.lineWidth = (nk ? 7 : 2.2) * a * px + (nk ? 1.5 * px : 0); ctx.beginPath(); ctx.moveTo(G.trail[i - 1][0], G.trail[i - 1][1]); ctx.lineTo(G.trail[i][0], G.trail[i][1]); ctx.stroke(); }
+    for (let i = 1; i < G.trail.length; i++) { const a = i / G.trail.length; ctx.strokeStyle = trailCol(a, nk, pu); ctx.lineWidth = (nk ? 7 : 2.2) * a * px + (nk ? 1.5 * px : 0); ctx.beginPath(); ctx.moveTo(G.trail[i - 1][0], G.trail[i - 1][1]); ctx.lineTo(G.trail[i][0], G.trail[i][1]); ctx.stroke(); }
     ctx.globalCompositeOperation = 'source-over';
     if (G.F && G.F.stinger) {
       /* F-16 contrails: two thin streaks either side of the ball's path */
@@ -3569,10 +3790,15 @@ window.__pureStrike = { score: (strokes, putts) => { G.strokes = strokes; G.putt
   honor: who => { G.match.honor = who; },
   restartHole: () => { hideOverlays(); startHole(HOLE_I); },
   goHole: i => { hideOverlays(); startHole(i); },
-  ld: () => G.ld && { their: G.ld.their, my: G.ld.my, mode: G.mode, tb: ldBest(G.ld.their), mb: ldBest(G.ld.my), bar: $('#matchBar').innerText, done: !$('#ldDone').hidden, hole: HOLE.name, ball: { x: b.x, y: b.y }, canNuke: canNuke() },
+  ld: () => G.ld && { their: G.ld.their, my: G.ld.my, mode: G.mode, tb: ldBest(G.ld.their), mb: ldBest(G.ld.my), bar: $('#matchBar').innerText, done: !$('#ldDone').hidden, hole: HOLE.name, ball: { x: b.x, y: b.y }, canNuke: canNuke(), gw: G.ld.gw, opp: G.ld.opp.id, kicks: G.ld.kicks, streak: G.streak || 0, wind: G.wind, mine: ldMine() },
   ldSkip: () => { if (G.mode === 'opp') G.opp.t = 1e3; },
-  ldSample: n => { let t = 0, out = 0; for (let k = 0; k < n; k++) { const s = ldOppShot(); t += s.to.y; if (!inGrid(s.to.x, s.to.y)) out++; } return { mean: t / n, out: out / n }; },
+  ldSample: (stage, n) => { const was = G.ld; G.ld = { st: TOUR[stage], gw: TOUR[stage].gw }; let t = 0, out = 0; for (let k = 0; k < n; k++) { const s = ldOppShot(); t += s.to.y; if (!inGrid(s.to.x, s.to.y)) out++; } G.ld = was; return { mean: t / n, out: out / n }; },
   ldRec: () => store.ld,
+  tour: () => G.tour && { stage: G.tour.stage, perks: G.tour.perks, offer: G.tour.offer, picks: G.tour.picks, map: !$('#tourMap').hidden, pick: !$('#perkPick').hidden, store: store.tour },
+  tourStore: () => store.tour,
+  takePerk: id => takePerk(id),
+  tourSet: (stage, perks = {}) => { G.tour.stage = stage; G.tour.perks = perks; },
+  ldOver: () => G.ld && (G.ld.my.length = ldMine() - 1),
   replan: () => { G.match.plans = null; },
   sink: () => { G.strokes++; G.putting = true; gridAdd('🔵'); holed(false); },
   oppFinish: () => { const O = G.opp; if (!O) return; O.k = O.shots.length; O.ball = { x: PIN.x, y: PIN.y, z: 0 }; O.holed = true; O.moving = false; G.timers = []; if (!G.holedOut) playerTurn(); syncUI(); },
