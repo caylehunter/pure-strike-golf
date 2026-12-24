@@ -3284,7 +3284,7 @@ $('#wcGo').onclick = () => {
 $('#wcSkip').onclick = () => { store.onboarded = true; save(); showMenu(); };
 /* feedback: saved to the artifact's own store when this viewer may write it (the Claude link). Anywhere else (GitHub Pages)
    it goes to a Google Form, with the note filled in; with no form set up, it is copied for a text message */
-const FB_FORM = { url: '', entry: '' }; /* the form's viewform URL and the entry id of its one paragraph question */
+const FB_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSeJw3dbU0pMN46v3FQOxTiFaOsJRLabUOoOMwzbC7Ol3vqeaA/viewform', entry: '1037945655' }; /* the form's viewform URL and the entry id of its one paragraph question */
 function fbFormUrl(n) { return FB_FORM.url && FB_FORM.entry ? `${FB_FORM.url.split('?')[0]}?usp=pp_url&entry.${FB_FORM.entry}=${encodeURIComponent(fbPlain(n))}` : ''; }
 const fbTags = new Set();
 $('#fbBtn').onclick = () => { $('#menu').hidden = true; $('#feedback').hidden = false; $('#fbStatus').textContent = ''; $('#fbStatus').className = 'fb-status'; $('#fbCopy').hidden = true; $('#fbForm').hidden = true; $('#fbSend').hidden = false; setTimeout(() => $('#fbText').focus(), 50); };

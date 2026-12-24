@@ -23,7 +23,15 @@ const PAGE = 'file://' + path.join(__dirname, 'page.html');
   await pg.tap('#fbChips button[data-tag="Loved it"]');
   await pg.fill('#fbText', 'Nuke on hole 2 was awesome.'); await pg.fill('#fbName', 'Sam');
   await pg.tap('#fbSend'); await pg.waitForTimeout(11500);
-  check('without a store it offers Copy instead of failing', await pg.$eval('#fbCopy', e => !e.hidden) && (await pg.$eval('#fbStatus', e => e.textContent)).includes('Tap Copy'));
+  const href = await pg.$eval('#fbForm', e => e.hidden ? '' : e.href);
+  check('without a store it opens the Pure Strike Google Form with the note filled in', href.startsWith('https://docs.google.com/forms/d/e/1FAIpQLSeJw3dbU0pMN46v3FQOxTiFaOsJRLabUOoOMwzbC7Ol3vqeaA/viewform?usp=pp_url&entry.1037945655=') && decodeURIComponent(href).includes('from Sam') && decodeURIComponent(href).includes('Nuke on hole 2'), href.slice(0, 110));
+  await pg.screenshot({ path: path.join(__dirname, 'fb-form.png') });
+  /* with no form set up it falls back to Copy */
+  await pg.evaluate(() => window.__pureStrike.fbForm('', ''));
+  await pg.tap('#fbBack'); await pg.waitForTimeout(150); await pg.tap('#fbBtn'); await pg.waitForTimeout(200);
+  await pg.fill('#fbText', 'Nuke on hole 2 was awesome.'); await pg.fill('#fbName', 'Sam');
+  await pg.tap('#fbSend'); await pg.waitForTimeout(11500);
+  check('without a store or a form it offers Copy instead of failing', await pg.$eval('#fbCopy', e => !e.hidden) && (await pg.$eval('#fbStatus', e => e.textContent)).includes('Tap Copy'));
   await pg.screenshot({ path: path.join(__dirname, 'fb-screen.png') });
   await pg.tap('#fbCopy'); await pg.waitForTimeout(200);
   const clip = await pg.evaluate(() => navigator.clipboard.readText());
