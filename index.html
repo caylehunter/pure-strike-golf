@@ -267,6 +267,7 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
 #ldBtn .av{background:var(--oc);font-size:22px}
 #tourMap,#perkPick,#ldDone{background:rgba(6,16,11,.93)}
 .perk-card{background:linear-gradient(135deg,#3a3214,#14261b)}
+.fb-form{display:block;text-align:center;text-decoration:none}
 .tm{gap:12px}
 .tm-nodes{display:flex;align-items:center;justify-content:space-between;gap:2px}
 .tm-link{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin-bottom:30px}
@@ -446,6 +447,7 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
     <button class="tee-card mode" id="soloBtn"><span class="av">S</span><span class="tc-main"><b>Stroke play</b><small>Play 9 holes (or a quick 3) for your handicap, or Arcade with power-ups</small></span></button>
     <button class="tee-card mode match" id="matchBtn"><span class="av">M</span><span class="tc-main"><b>Match play</b><small>Six rivals from Tank to the club pro · power-ups on</small></span></button>
     <button class="tee-card mode ld-card" id="ldBtn" style="--oc:#7c3aed"><span class="av">🏆</span><span class="tc-main"><b>Long Drive Tour</b><small id="ldInfo">Five long drive bosses in a row. Win to pick perks. Lose once and the run is over.</small></span></button>
+    <button class="tee-card mode ld-card dt-card" id="dtBtn" style="--oc:#e0533b"><span class="av">📅</span><span class="tc-main"><b id="dtTitle">Daily Tour</b><small id="dtInfo">Same bosses, wind and perks for everyone today. Your first run counts.</small></span></button>
     <button class="ghost" id="practiceBtn">Putting practice</button>
     <button class="ghost" id="howBtn">How to play (60-second warm-up)</button>
     <button class="ghost" id="labBtn">Sound lab: pick the best sounds</button>
@@ -493,6 +495,7 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
     <input id="fbName" type="text" autocomplete="name" placeholder="So we know who to thank">
     <p class="fb-status" id="fbStatus" role="status"></p>
     <button class="primary" id="fbSend">Send feedback</button>
+    <a class="primary fb-form" id="fbForm" target="_blank" rel="noopener" hidden>Send with Google Forms</a>
     <button class="ghost" id="fbCopy" hidden>Copy my feedback</button>
     <button class="ghost" id="fbBack">Back</button>
   </div>
@@ -586,7 +589,7 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
 
 <div class="overlay" id="tourMap" hidden>
   <div class="card tm">
-    <span class="eyebrow">Long Drive Tour</span>
+    <span class="eyebrow" id="tmEyebrow">Long Drive Tour</span>
     <div class="tm-nodes" id="tmNodes"></div>
     <div class="tm-card" id="tmCard">
       <span class="tm-round" id="tmRound"></span>
@@ -616,6 +619,9 @@ button.nuke small{font:700 11px/1 var(--cond);letter-spacing:.06em;opacity:.85}
     <p class="ms-note" id="ldSub"></p>
     <div class="ld-rows" id="ldRows"></div>
     <div class="res-box" id="ldRec"></div>
+    <pre class="dd-share" id="ldShare" hidden></pre>
+    <button class="primary" id="ldShareBtn" hidden>Share</button>
+    <p class="fb-status" id="ldStatus" aria-live="polite"></p>
     <button class="primary" id="ldAgain">Rematch</button>
     <button class="ghost" id="ldMenu">Menu</button>
   </div>
@@ -1807,15 +1813,32 @@ function drawGridLabels() {
 const ldBest = arr => arr.filter(x => x.in).reduce((m, x) => Math.max(m, x.d), 0);
 
 /* ---- the run ---- */
-function tourStart() {
+/* the Daily Tour: one seeded run a day. Every phone gets the same boss drives, wind and perk offers, stage by stage;
+   the first run of the day is the one that counts and can be shared, later runs are practice */
+store.tour.days = store.tour.days || {};
+const tourRand = k => G.tour && G.tour.daily ? seeded(G.tour.daily * 1009 + G.tour.stage * 31 + k) : Math.random;
+const gaussR = r => { let u = 0; for (let k = 0; k < 6; k++) u += r(); return (u - 3) / 0.7071; };
+function dailyTourStreak() {
+  const D = store.tour.days, n = dayNo(); let k = D[n] ? n : n - 1, s = 0;
+  while (D[k]) { s++; k--; }
+  return s;
+}
+function tourShare(n, r) {
+  const sq = TOUR.map((_, i) => i < r.stage ? '🟩' : i === r.stage && !r.champ ? '🟥' : r.champ ? '🟩' : '⬜').join('');
+  const st = dailyTourStreak();
+  return `Pure Strike Daily Tour #${n} 🏌️\n${r.champ ? '🏆 Tour champion!' : `Out in the ${TOUR[r.stage].round} vs ${oppName(ldOpp(TOUR[r.stage].opp))}`} · longest ${Math.round(r.longest) || 0}\n${sq}${r.picks.length ? '\n' + r.picks.map(id => PERKS[id].icon).join('') : ''}${st > 1 ? `\n🔥 ${st}-day streak` : ''}`;
+}
+function tourStart(daily = false) {
   audio(); primeVoice();
-  G.tour = { stage: 0, perks: {}, picks: [], bests: [] };
+  const n = dayNo();
+  G.tour = { stage: 0, perks: {}, picks: [], bests: [], longest: 0, daily: daily ? n : 0, practice: daily && !!store.tour.days[n] };
   store.tour.runs++; save();
   showTourMap();
 }
 function showTourMap() {
   const T = G.tour, st = TOUR[T.stage], o = ldOpp(st.opp);
   hideOverlays(); G.mode = 'menu'; syncUI();
+  $('#tmEyebrow').textContent = T.daily ? `Daily Tour #${T.daily}${T.practice ? ' · practice run' : ''}` : 'Long Drive Tour';
   $('#tmNodes').innerHTML = TOUR.map((s, i) => { const p = ldOpp(s.opp), cls = i < T.stage ? 'beat' : i === T.stage ? 'now' : 'next';
     return `<div class="tm-node ${cls}" style="--oc:${p.color}"><span class="av">${i <= T.stage || store.tour.best >= i ? p.face : '?'}</span><b>${i <= T.stage || store.tour.best >= i ? oppName(p) : '???'}</b><small>${s.round}</small></div>`; }).join('<i class="tm-link"></i>');
   $('#tmCard').style.setProperty('--oc', o.color);
@@ -1836,9 +1859,10 @@ function startLongDrive() {
   G.round = null; G.match = null; G.practice = false; G.tutorial = null; G.tee = 'black'; G.shape = 'straight'; G.longest = 0;
   G.streak = perkN('hot') && G.tour ? FIRE_AT : 0;
   G.pu = []; G.puQueue = []; G.grid = []; G.timers = []; G.trail = []; parts = []; rings = []; scorches = []; G.snap = null; G.windSaved = null;
-  G.ld = { opp: o, st, gw: st.gw, their: [], my: [], kicks: perkN('lucky') || 0, over: false };
+  G.ld = { opp: o, st, gw: st.gw, their: [], my: [], kicks: perkN('lucky') || 0, over: false, r: tourRand(1) };
+  const wr = tourRand(3);
   if (perkN('tail')) G.wind = { x: 0, y: 8, mph: 8 };
-  else { const mph = 1 + Math.random() * 6, a = (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.2); G.wind = { x: Math.sin(a) * mph, y: Math.cos(a) * mph, mph }; }
+  else { const mph = 1 + wr() * 6, a = (wr() < 0.5 ? -1 : 1) * (0.9 + wr() * 1.2); G.wind = { x: Math.sin(a) * mph, y: Math.cos(a) * mph, mph }; }
   G.opp = { ball: { x: 0, y: 0, z: 0 }, trail: [], holed: false, moving: false, t: 0, k: 0, shots: [] };
   G.strokes = 0; G.putts = 0; G.nukeArmed = false; G.ballHidden = true; G.holedOut = false;
   b.x = 0; b.y = 0; b.z = 0; b.vx = b.vy = 0; b.inCup = false; b.lipped = false;
@@ -1850,7 +1874,7 @@ function startLongDrive() {
 }
 /* a rival's drive: around their mark, and about one in five leaves the grid */
 function ldOppShot() {
-  const st = G.ld.st, total = st.mark + gauss() * st.sd, lat = gauss() * st.gw * 0.76, roll = total * 0.09 + Math.random() * 8;
+  const st = G.ld.st, R = G.ld.r || Math.random, total = st.mark + gaussR(R) * st.sd, lat = gaussR(R) * st.gw * 0.76, roll = total * 0.09 + R() * 8;
   const land = { x: lat * 0.9, y: total - roll }, to = { x: lat, y: total };
   return { from: { x: 0, y: 0 }, land, to, apex: clamp(total * 0.09, 22, 48), T: 0.75 + land.y / 340, roll };
 }
@@ -1906,6 +1930,7 @@ function ldBallDone(ok, why = '') {
   if (!inside && ok && L.kicks > 0 && off > 0 && off <= 8 && b.y >= GRID_HOLE.fw[0]) { L.kicks--; inside = kicked = true; b.x = Math.sign(b.x) * (W - 1.5); burst(b.x, b.y, 12, ['#4ade80', '#ffffff'], 4, 6, 2, 0.6); }
   L.my.push({ d, in: inside, why });
   G.mode = 'rest'; G.shotFromTee = false;
+  if (inside && G.tour) G.tour.longest = Math.max(G.tour.longest || 0, d);
   if (inside && d > store.tour.longest) {
     const before = trailNow(); store.tour.longest = d; save(); const now = trailNow();
     if (now && now !== before) later(2.0, () => { pop(`${now.name.toUpperCase()} TRAIL UNLOCKED`, 'heat', `longest drive ever: ${Math.round(d)} · it's on every swing now`); sfx('fanfare'); confetti(40); });
@@ -1949,9 +1974,10 @@ function ldFinish() {
   }
   save(); sfx('sad');
   later(0.6, () => say(L.opp, 'ldWin', true));
+  tourEnd(false);
   const row = (who, arr) => { const best = ldBest(arr); let marked = false;
     return `<span class="who">${who}</span><span class="balls">${arr.map(x => { const isB = x.in && x.d === best && !marked; if (isB) marked = true; return `<span class="${x.in ? (isB ? 'best' : '') : 'out'}">${Math.round(x.d)}</span>`; }).join('')}</span><span class="best-n">${best ? Math.round(best) : '—'}</span>`; };
-  $('#ldEyebrow').textContent = `Long Drive Tour · ${L.st.round}`;
+  $('#ldEyebrow').textContent = `${T.daily ? `Daily Tour #${T.daily}` : 'Long Drive Tour'} · ${L.st.round}`;
   $('#ldName').textContent = `${oppName(L.opp)} ends your run`;
   const close = mb && tb && tb - mb < 10;
   $('#ldSub').textContent = !mb ? 'Nothing finished in the grid. Smooth it: a ball in the grid beats a bomb in the trees.'
@@ -1959,14 +1985,14 @@ function ldFinish() {
   $('#ldRows').innerHTML = row(oppName(L.opp), L.their) + row('You', L.my);
   const t = trailNow(), nextT = TRAILS.find(x => store.tour.longest < x.at);
   $('#ldRec').innerHTML = `<b>Reached stage ${T.stage + 1} of ${TOUR.length}</b> · best ever: ${store.tour.best >= TOUR.length ? 'champion' : `stage ${Math.max(store.tour.best + 1, T.stage + 1)}`}<br>Longest drive ever: ${store.tour.longest ? Math.round(store.tour.longest) : '—'}${t ? ` · ${t.name} trail` : ''}${nextT ? ` · ${nextT.name} trail at ${nextT.at}` : ''}`;
-  $('#ldAgain').textContent = 'Run it back';
+  $('#ldAgain').textContent = T.daily ? 'Practice run' : 'Run it back';
   later(1.4, () => { $('#ldDone').hidden = false; });
 }
 /* three different perks you can still take, at random */
 function perkOffer() {
-  const T = G.tour, pool = Object.keys(PERKS).filter(id => (T.perks[id] || 0) < PERKS[id].max);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return pool.slice(0, 3);
+  const T = G.tour, r = tourRand(2), pool = Object.keys(PERKS);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.filter(id => (T.perks[id] || 0) < PERKS[id].max).slice(0, 3);
 }
 function showPerkPick() {
   const T = G.tour, L = G.ld; T.offer = perkOffer();
@@ -1988,25 +2014,55 @@ function tourChampion() {
   sfx('champ'); sfx('crowd', 1); sfx('applause', 1.3); confetti(260); flash('#ffcf3f', 0.6, 500);
   later(0.6, () => say(L.opp, 'ldLose', true));
   later(1.4, () => call('Tour champion!'));
-  $('#ldEyebrow').textContent = 'Long Drive Tour · The Final';
+  $('#ldEyebrow').textContent = `${T.daily ? `Daily Tour #${T.daily}` : 'Long Drive Tour'} · The Final`;
+  tourEnd(true);
   $('#ldName').textContent = '🏆 TOUR CHAMPION';
   $('#ldSub').textContent = `You took down Atlas, ${Math.round(ldBest(L.my))} to ${Math.round(ldBest(L.their)) || 'nothing'}. Your drives this run: ${T.bests.map(Math.round).join(' · ')}.`;
   $('#ldRows').innerHTML = !T.picks.length ? '' : `<span class="who">Perks</span><span class="balls">${T.picks.map(id => `<span>${PERKS[id].icon} ${PERKS[id].name}</span>`).join('')}</span><span></span>`;
   $('#ldRec').innerHTML = `<b>Tour titles: ${store.tour.champs}</b><br>Longest drive ever: ${Math.round(store.tour.longest)}${trailNow() ? ` · ${trailNow().name} trail` : ''}`;
-  $('#ldAgain').textContent = 'New run';
+  $('#ldAgain').textContent = T.daily ? 'Practice run' : 'New run';
   later(1.8, () => { $('#ldDone').hidden = false; });
 }
-function endLongDrive() { if (!G.ld && !G.tour) return; G.ld = null; G.tour = null; G.opp = null; setRoundHoles(G.len); loadHole(0); }
+/* end of a run: the day's first Daily Tour run is saved and gets a share card */
+function tourEnd(champ) {
+  const T = G.tour, n = T.daily;
+  $('#ldShare').hidden = $('#ldShareBtn').hidden = !n; $('#ldStatus').textContent = '';
+  if (!n) return;
+  if (!T.practice && !store.tour.days[n]) { store.tour.days[n] = { stage: T.stage, champ, longest: T.longest || 0, picks: T.picks.slice() }; save(); }
+  const r = store.tour.days[n];
+  $('#ldShare').textContent = tourShare(n, r);
+  if (T.practice) later(1.5, () => { $('#ldRec').innerHTML += `<br>Practice run: today's counted run ${r.champ ? 'won the tour' : `reached stage ${r.stage + 1}`}.`; });
+}
+function showDailyTourResult(n) {
+  const r = store.tour.days[n]; hideOverlays(); G.mode = 'menu';
+  $('#ldEyebrow').textContent = `Daily Tour #${n}`;
+  $('#ldName').textContent = r.champ ? '🏆 Tour champion' : `Out in the ${TOUR[r.stage].round}`;
+  $('#ldSub').textContent = `Today's run is in. Longest drive ${Math.round(r.longest) || '—'}. New bosses' drives, wind and perks tomorrow.`;
+  $('#ldRows').innerHTML = ''; $('#ldRec').innerHTML = `<b>${dailyTourStreak()}-day streak</b> · ${nextDailyIn().replace('hole', 'tour')}`;
+  $('#ldShare').textContent = tourShare(n, r); $('#ldShare').hidden = $('#ldShareBtn').hidden = false; $('#ldStatus').textContent = '';
+  $('#ldAgain').textContent = 'Practice run'; G.tour = { daily: n, stage: 0, perks: {}, picks: [], bests: [] };
+  $('#ldDone').hidden = false;
+}
+function endLongDrive() {
+  /* quitting the day's counted run mid-way still counts: out at the stage you were on */
+  const T = G.tour; if (T && T.daily && !T.practice && G.ld && !store.tour.days[T.daily]) { store.tour.days[T.daily] = { stage: T.stage, champ: false, longest: T.longest || 0, picks: T.picks.slice(), quit: true }; save(); }
+  if (!G.ld && !G.tour) return; G.ld = null; G.tour = null; G.opp = null; setRoundHoles(G.len); loadHole(0); }
 function renderTourCard() {
   const s = store.tour, t = trailNow();
   $('#ldInfo').textContent = s.runs ? `Best: ${s.best >= TOUR.length ? `champion ×${s.champs}` : `stage ${s.best + 1} of ${TOUR.length}`} · longest ${Math.round(s.longest) || '—'}${t ? ` · ${t.name} trail` : ''}`
     : 'Five long drive bosses in a row. Win to pick perks. Lose once and the run is over.';
+  const n = dayNo(), r = store.tour.days[n], st = dailyTourStreak();
+  $('#dtTitle').textContent = `Daily Tour #${n}`;
+  $('#dtInfo').textContent = r ? `Today: ${r.champ ? '🏆 champion' : `out in the ${TOUR[r.stage].round}`} · longest ${Math.round(r.longest) || '—'} · tap to share`
+    : `Same bosses, wind and perks for everyone today. Your first run counts${st ? ` · ${st}-day streak` : ''}.`;
 }
-$('#ldBtn').onclick = tourStart;
+$('#ldBtn').onclick = () => tourStart(false);
+$('#dtBtn').onclick = () => { const n = dayNo(); store.tour.days[n] ? showDailyTourResult(n) : tourStart(true); };
+$('#ldShareBtn').onclick = () => shareOut($('#ldShare').textContent, $('#ldStatus'), $('#ldShare'));
 $('#tmGo').onclick = startLongDrive;
 $('#tmQuit').onclick = () => showMenu();
 $('#ppCards').onclick = e => { const x = e.target.closest('.perk-card'); if (x) takePerk(x.dataset.perk); };
-$('#ldAgain').onclick = () => { endLongDrive(); tourStart(); };
+$('#ldAgain').onclick = () => { const d = !!(G.tour && G.tour.daily); endLongDrive(); tourStart(d); };
 $('#ldMenu').onclick = () => showMenu();
 
 /* ---------- payoffs: slow motion, a camera punch, speed lines ---------- */
@@ -2316,11 +2372,11 @@ function nextDailyIn() {
   const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now, h = Math.floor(t / 36e5), m = Math.floor(t / 6e4) % 60;
   return `Next hole in ${h}h ${m}m`;
 }
-$('#ddShareBtn').onclick = async () => {
-  const t = $('#ddShare').textContent, st = $('#ddStatus');
+$('#ddShareBtn').onclick = () => shareOut($('#ddShare').textContent, $('#ddStatus'), $('#ddShare'));
+async function shareOut(t, st, box) {
   try { if (navigator.share) { await navigator.share({ text: t }); st.textContent = 'Shared!'; st.className = 'fb-status ok'; return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(t); st.textContent = 'Copied. Paste it in your group chat.'; st.className = 'fb-status ok'; }
-  catch (e) { const r = document.createRange(); r.selectNodeContents($('#ddShare')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); st.textContent = 'Selected above: copy it and paste it in your group chat.'; st.className = 'fb-status warn'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); st.textContent = 'Selected above: copy it and paste it in your group chat.'; st.className = 'fb-status warn'; }
 };
 $('#ddMenu').onclick = () => { $('#dailyDone').hidden = true; showMenu(); };
 $('#dailyBtn').onclick = () => { const n = dayNo(); if (dailyStore().results[n]) showDailyResult(n); else startDaily(); };
@@ -3226,10 +3282,14 @@ $('#wcGo').onclick = () => {
   store.startH = clamp(Math.round(v * 10) / 10, -5, 36); save(); startTutorial();
 };
 $('#wcSkip').onclick = () => { store.onboarded = true; save(); showMenu(); };
-/* feedback: saved to the artifact's own store when this viewer may write it; otherwise copied for a text message */
+/* feedback: saved to the artifact's own store when this viewer may write it (the Claude link). Anywhere else (GitHub Pages)
+   it goes to a Google Form, with the note filled in; with no form set up, it is copied for a text message */
+const FB_FORM = { url: '', entry: '' }; /* the form's viewform URL and the entry id of its one paragraph question */
+function fbFormUrl(n) { return FB_FORM.url && FB_FORM.entry ? `${FB_FORM.url.split('?')[0]}?usp=pp_url&entry.${FB_FORM.entry}=${encodeURIComponent(fbPlain(n))}` : ''; }
 const fbTags = new Set();
-$('#fbBtn').onclick = () => { $('#menu').hidden = true; $('#feedback').hidden = false; $('#fbStatus').textContent = ''; $('#fbStatus').className = 'fb-status'; $('#fbCopy').hidden = true; setTimeout(() => $('#fbText').focus(), 50); };
+$('#fbBtn').onclick = () => { $('#menu').hidden = true; $('#feedback').hidden = false; $('#fbStatus').textContent = ''; $('#fbStatus').className = 'fb-status'; $('#fbCopy').hidden = true; $('#fbForm').hidden = true; $('#fbSend').hidden = false; setTimeout(() => $('#fbText').focus(), 50); };
 $('#fbBack').onclick = () => { $('#feedback').hidden = true; $('#menu').hidden = false; };
+$('#fbForm').onclick = () => { later(0.3, () => { $('#fbStatus').textContent = 'Thanks! Submit it on the form tab.'; $('#fbText').value = ''; fbTags.clear(); document.querySelectorAll('#fbChips button').forEach(x => x.classList.remove('on')); }); };
 $('#fbChips').onclick = e => { const x = e.target.closest('button'); if (!x) return; fbTags.has(x.dataset.tag) ? fbTags.delete(x.dataset.tag) : fbTags.add(x.dataset.tag); x.classList.toggle('on', fbTags.has(x.dataset.tag)); };
 function fbNote() {
   const rec = OPPONENTS.map(o => { const r = rec_(o.id); return `${o.name} ${r.w}-${r.l}`; }).join(', ');
@@ -3253,7 +3313,9 @@ $('#fbSend').onclick = async () => {
     st.textContent = 'Sent. Thank you!'; st.className = 'fb-status ok';
     $('#fbText').value = ''; fbTags.clear(); document.querySelectorAll('#fbChips button').forEach(x => x.classList.remove('on'));
   } catch (e) {
-    fbShowCopy("This link can't send feedback directly. Tap Copy, then paste it into a text to the person who shared the game.");
+    const u = fbFormUrl(n);
+    if (u) { const a = $('#fbForm'); a.href = u; a.hidden = false; $('#fbSend').hidden = true; st.textContent = 'One more tap: your note is filled in on our Google Form. Press Submit there.'; st.className = 'fb-status ok'; }
+    else fbShowCopy("This link can't send feedback directly. Tap Copy, then paste it into a text to the person who shared the game.");
   } finally { fbSending = false; }
 };
 $('#fbCopy').onclick = async () => {
@@ -3797,6 +3859,8 @@ window.__pureStrike = { score: (strokes, putts) => { G.strokes = strokes; G.putt
   ldRec: () => store.ld,
   tour: () => G.tour && { stage: G.tour.stage, perks: G.tour.perks, offer: G.tour.offer, picks: G.tour.picks, map: !$('#tourMap').hidden, pick: !$('#perkPick').hidden, store: store.tour },
   tourStore: () => store.tour,
+  fbForm: (u, e) => { FB_FORM.url = u; FB_FORM.entry = e; },
+  dayNo: () => dayNo(),
   takePerk: id => takePerk(id),
   tourSet: (stage, perks = {}) => { G.tour.stage = stage; G.tour.perks = perks; },
   ldOver: () => G.ld && (G.ld.my.length = ldMine() - 1),

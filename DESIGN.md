@@ -24,7 +24,7 @@ Working name. Arcade golf for phones: big, satisfying drives, a real handicap un
 
 - A big blue **Send feedback** button is pinned to the bottom of the menu. It opens a screen with quick tags (Loved it, Confusing, Too hard, Too easy, Bug, Idea), a note, and an optional name.
 - Notes are saved in the artifact's store at `feedback/<viewer id>` (each person writes only their own; only the owner can read them all), with handicap, rounds and match records attached.
-- Only viewers allowed to edit (the owner, or friends invited by email as Editors) can save. Anyone else gets **Copy my feedback**, which puts the note on the clipboard to text to the owner.
+- Only viewers allowed to edit (the owner, or friends invited by email as Editors) can save there. Everyone else, including everyone on the GitHub Pages link, gets **Send with Google Forms**: it opens the Pure Strike feedback form with the note, tags, name, handicap and rounds already filled into its one question, and they press Submit. Responses land in the form (and its linked sheet). The form is set in `FB_FORM` (its viewform URL and the entry id of the question); with none set it falls back to **Copy my feedback**.
 
 ## Swing (full shots)
 
@@ -248,6 +248,7 @@ Locked shot shapes are struck through; tapping one says how to unlock it. The me
   - **Near misses are called:** "3 YDS SHORT!", "JUST OUTSIDE!", "LAST BALL · need 471".
   - **Ball trails** unlock by your longest drive in the grid ever and are used on every swing: Gold 400, Inferno 450, Lightning 500, Rainbow 550.
   - The menu card shows your best stage (or titles) and longest drive.
+- **Daily Tour** (menu card under the Tour): the same five-boss run, seeded by the day, so every phone gets the same boss drives, wind and perk offers, stage by stage (each stage has its own random stream, so your swings don't change what comes next). The first run of the day is the one that counts; quitting it counts as out where you were. It ends with a share card (`Pure Strike Daily Tour #58 · Out in the Round of 16 vs Kenzie · longest 488 · 🟩🟥⬜⬜⬜ · perk icons · streak`). Later runs that day are practice runs and don't change it. The menu card shows today's result and your daily streak.
 - **Opponent scoring:** at the start of the match each rival plays every hole in their own style (`simHole`), and the shots are kept so what you watch is how they scored. A score that changes mid-match (a power-up, a test) is replayed in their style until it matches (`planFor`).
 - **Alternating shots, by the rules of golf:** the hole is played shot for shot. On the tee the **honor** goes first: a coin toss on hole 1, then the winner of the previous hole (a halve keeps the honor). After that, **whoever is farther from the hole plays next**, so a duffed shot that leaves you behind means you hit again. Once one player is in the hole, the other plays out.
 - **The opponent's shots** come from its hole score, turned into shots (full shots along the hole, the last onto the green, then putts) and played one at a time with an orange ball while the camera follows. Their ball stays on the course between shots, tagged with their initial. Shots never finish in water or out of bounds (they lay up short of a pond); Each rival's shots come from their own style (above). Tap the course to skip a shot.

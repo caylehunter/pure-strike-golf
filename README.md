@@ -33,6 +33,7 @@ npm test
 - `tests/rivals.js` – rivals with personality: each scores to their handicap in their own style (Tank long with three-putts, Marge short and steady, Doc spinning it back), the VS card, speech bubbles
 - `tests/aim.js` – a pure strike on the power marker carries to the aim point in any wind, and Pond Carry never splashes a perfect shot from either tee
 - `tests/longdrive.js` – Long Drive Tour: five bosses hit their marks, the map, walk-off wins, perk picks and their effects, one loss ends the run, Run it back, tour champion, trails
+- `tests/dailytour.js` – Daily Tour: same boss drives, wind and perks on a practice run, the first run counts and gets a share card, quitting counts, the menu card; feedback goes to the Google Form with the note filled in
 - `tests/nine.js` – the 9-hole course: holes and par, a full round, scaled handicap and pops, 5 & 4 finish, water drops, opponent shots on every hole
 - `tests/fire.js` – PURE streak: "he's starting to feel it" at 3, locked in at 4 (bigger sweet spot), "lost the feel" on a miss
 - `tests/viaduct.js` – hole 8: only a pure Stinger fits the arch, CLANG off the wall, the tee cam's verdict, hide/show
